@@ -1,6 +1,9 @@
 #ifndef EXPLORE_FILE_H
 #define EXPLORE_FILE_H
 
+#include "stdlib.h"
+#include "stdio.h"
+
 /** Checks if the given line begins with "void".
  *  If it is "void", that means we can check for a function declaration.
  *  @param line line to check, goes to the end of the file
@@ -42,5 +45,7 @@ int isFloat(char *line);
  *  @return 1 if the line starts with "char", 0 otherwise
  */
 int isChar(char *line);
+
+char *getFunctionName(char *linePiece, int *nameSize);
 
 #endif

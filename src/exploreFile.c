@@ -67,3 +67,27 @@ int isChar(char *line) {
 
     return 0;
 }
+
+char *getFunctionName(char *linePiece, int *nameSize) {
+    char *name;
+    int i = 0;
+
+    while (linePiece[i] != '\0' &&
+           linePiece[i] != '\n' &&
+           linePiece[i] != '(') {
+        i++;
+    }
+
+    if (linePiece[i] == '(') {
+        name = malloc(i);
+        for (int c = 0; c < i; c++) {
+            name[c] = linePiece[c];
+        }
+        name[i] = '\0';
+        *nameSize = i;
+        return name;
+    }
+
+    *nameSize = 0;
+    return NULL;
+}

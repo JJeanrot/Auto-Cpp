@@ -43,10 +43,32 @@ char *exploreHeaderBuffer(char *headerBuffer) {
 }
 
 int isCurrentLineFunctionDeclaration(char *line) {
-    if (isVoid(line)) {
-        return 1;
+    // Get the return type
+    if (!isVoid(line)) {
+        return 0;
     }
 
-    return 0;
+    // Check for the space between the return type and the function name
+    if (line[4] != ' ') {
+        return 0;
+    }
+
+    // Get the function name
+    int functionNameSize;
+    char *functionName = getFunctionName(line + 5, &functionNameSize);
+    if (functionName == NULL) {
+        return 0;
+    }
+    //printf("function name : %s ", functionName);
+    //printf("size : %d ", functionNameSize);
+
+    // Check the final thing is valid
+    if (line[5+functionNameSize+0] != '(' ||
+        line[5+functionNameSize+1] != ')' ||
+        line[5+functionNameSize+2] != ';') {
+        return 0;
+    }   
+
+    return 1;
 }
 
