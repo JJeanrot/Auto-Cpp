@@ -44,9 +44,14 @@ char *exploreHeaderBuffer(char *headerBuffer) {
 
 int isCurrentLineFunctionDeclaration(char *line) {
     // Get the return type
-    if (!isVoid(line)) {
+    int returnTypeSize;
+    const char *returnType = getReturnType(line, &returnTypeSize);
+    if (returnType == NULL) {
         return 0;
     }
+    //printf("return type : %s ", returnType);
+    //printf("size : %d \n", returnTypeSize);
+
 
     // Check for the space between the return type and the function name
     if (line[4] != ' ') {
@@ -68,7 +73,7 @@ int isCurrentLineFunctionDeclaration(char *line) {
         line[5+functionNameSize+2] != ';') {
         return 0;
     }   
-
+    free(functionName);
     return 1;
 }
 
