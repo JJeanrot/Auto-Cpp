@@ -11,7 +11,7 @@ void generateCppFile(char *headerBuffer, char *sourcePath, char *headerFileName)
 
     addHeaderInclude(file, headerName, headerNameLength);
 
-    exploreHeaderBuffer();
+    exploreHeaderBuffer(headerBuffer);
 
     fclose(file);
 }
