@@ -26,9 +26,14 @@ char *exploreHeaderBuffer(char *headerBuffer) {
     int line = 1;
     int i = 0;
     char currentChar = headerBuffer[i];
+    isCurrentLineFunctionDeclaration(headerBuffer + i);
+
     while (headerBuffer[i] != '\0') {
         if (currentChar == '\n') {
             line++;
+            if (isCurrentLineFunctionDeclaration(headerBuffer + i + 1)) {
+                printf("line : %d, void function\n", line);
+            }
         }
 
         i++;
@@ -36,3 +41,17 @@ char *exploreHeaderBuffer(char *headerBuffer) {
     }
 
 }
+
+int isCurrentLineFunctionDeclaration(char *line) {
+    // Tries to read a void
+    
+    if (line[0] != '\0' && line[0] == 'v' &&
+        line[1] != '\0' && line[1] == 'o' &&
+        line[2] != '\0' && line[2] == 'i' &&
+        line[3] != '\0' && line[3] == 'd') {
+        return 1;
+    }
+
+    return 0;
+}
+
