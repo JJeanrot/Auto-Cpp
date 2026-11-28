@@ -7,6 +7,7 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 add_executable(Auto-Cpp src/main.c)
 target_include_directories(Auto-Cpp PRIVATE include)
 target_sources(Auto-Cpp PRIVATE 
+    src/exploreFile.c
     src/fileBuffer.c
     src/generateFile.c
     src/utils.c

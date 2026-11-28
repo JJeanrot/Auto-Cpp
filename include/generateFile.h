@@ -1,6 +1,7 @@
 #ifndef GENERATE_FILE
 #define GENERATE_FILE
 
+#include "exploreFile.h"
 #include "utils.h"
 
 /** Main function of the file, the only one used in main.c.
