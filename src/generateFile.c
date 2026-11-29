@@ -43,9 +43,12 @@ char *exploreHeaderBuffer(char *headerBuffer) {
 }
 
 int isCurrentLineFunctionDeclaration(char *line) {
+    int totalLineOffset = 0;
+
     // Get the return type
     int returnTypeSize;
     const char *returnType = getReturnType(line, &returnTypeSize);
+    totalLineOffset += returnTypeSize;
     if (returnType == NULL) {
         return 0;
     }
@@ -54,13 +57,15 @@ int isCurrentLineFunctionDeclaration(char *line) {
 
 
     // Check for the space between the return type and the function name
-    if (line[4] != ' ') {
+    if (line[totalLineOffset] != ' ') {
         return 0;
     }
+    totalLineOffset++;
 
     // Get the function name
     int functionNameSize;
     char *functionName = getFunctionName(line + 5, &functionNameSize);
+    totalLineOffset += functionNameSize;
     if (functionName == NULL) {
         return 0;
     }
@@ -68,9 +73,9 @@ int isCurrentLineFunctionDeclaration(char *line) {
     //printf("size : %d ", functionNameSize);
 
     // Check the final thing is valid
-    if (line[5+functionNameSize+0] != '(' ||
-        line[5+functionNameSize+1] != ')' ||
-        line[5+functionNameSize+2] != ';') {
+    if (line[totalLineOffset+0] != '(' ||
+        line[totalLineOffset+1] != ')' ||
+        line[totalLineOffset+2] != ';') {
         return 0;
     }   
     free(functionName);
