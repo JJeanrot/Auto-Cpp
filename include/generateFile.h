@@ -26,6 +26,8 @@ char *exploreHeaderBuffer(FILE *file, char *headerBuffer);
 
 int isCurrentLineFunctionDeclaration(char *line, char **signature);
 
+char *buildSignature(char *type, char *fName, int typeLen, int lineOffset);
+
 void addFunctionDefinition(FILE *file, char *functionSignature);
 
 #endif

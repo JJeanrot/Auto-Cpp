@@ -80,20 +80,22 @@ int isCurrentLineFunctionDeclaration(char *line, char **signature) {
         return 0;
     }   
 
-    // Build the function signature
-    *signature = malloc(totalLineOffset + 1);
-    copyFromBuffer(returnType, *signature, 0);
-    (*signature)[returnTypeSize] = ' ';
-    copyFromBuffer(functionName, *signature, returnTypeSize + 1);
-    (*signature)[totalLineOffset] = '(';
-    (*signature)[totalLineOffset + 1] = ')';
-    (*signature)[totalLineOffset + 2] = '\0';
+    (*signature) = buildSignature(returnType, functionName, returnTypeSize, totalLineOffset);
 
-    //free(returnType);
     free(functionName);
 
-
     return 1;
+}
+
+char *buildSignature(char *type, char *fName, int typeLen, int lineOffset) {
+    char *signature = malloc(lineOffset + 1);
+    copyFromBuffer(type, signature, 0);
+    signature[typeLen] = ' ';
+    copyFromBuffer(fName, signature, typeLen + 1);
+    signature[lineOffset] = '(';
+    signature[lineOffset + 1] = ')';
+    signature[lineOffset + 2] = '\0';
+    return signature;
 }
 
 void addFunctionDefinition(FILE *file, char *functionSignature) {
