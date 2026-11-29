@@ -26,13 +26,14 @@ char *exploreHeaderBuffer(char *headerBuffer) {
     int line = 1;
     int i = 0;
     char currentChar = headerBuffer[i];
-    isCurrentLineFunctionDeclaration(headerBuffer + i);
+    //isCurrentLineFunctionDeclaration(headerBuffer + i);
 
     while (headerBuffer[i] != '\0') {
+        char *curSignature = NULL;
         if (currentChar == '\n') {
             line++;
-            if (isCurrentLineFunctionDeclaration(headerBuffer + i + 1)) {
-                printf("line : %d, void function\n", line);
+            if (isCurrentLineFunctionDeclaration(headerBuffer + i + 1, &curSignature)) {
+                printf("line : %d\nfunction : %s\n", line, curSignature);
             }
         }
 
@@ -42,7 +43,7 @@ char *exploreHeaderBuffer(char *headerBuffer) {
 
 }
 
-int isCurrentLineFunctionDeclaration(char *line) {
+int isCurrentLineFunctionDeclaration(char *line, char **signature) {
     int totalLineOffset = 0;
 
     // Get the return type
@@ -78,7 +79,20 @@ int isCurrentLineFunctionDeclaration(char *line) {
         line[totalLineOffset+2] != ';') {
         return 0;
     }   
+
+    // Build the function signature
+    *signature = malloc(totalLineOffset + 1);
+    copyFromBuffer(returnType, *signature, 0);
+    (*signature)[returnTypeSize] = ' ';
+    copyFromBuffer(functionName, *signature, returnTypeSize + 1);
+    (*signature)[totalLineOffset] = '(';
+    (*signature)[totalLineOffset + 1] = ')';
+    (*signature)[totalLineOffset + 2] = '\0';
+
+    //free(returnType);
     free(functionName);
+
+
     return 1;
 }
 

@@ -24,6 +24,6 @@ void addHeaderInclude(FILE *file, char *headerName, int headerNameLength);
 
 char *exploreHeaderBuffer(char *headerBuffer);
 
-int isCurrentLineFunctionDeclaration(char *line);
+int isCurrentLineFunctionDeclaration(char *line, char **signature);
 
 #endif
