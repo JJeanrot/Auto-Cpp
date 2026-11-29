@@ -1,6 +1,6 @@
 #include "exploreFile.h"
 
-const char *getReturnType(char *line, int *typeSize) {
+char *getReturnType(char *line, int *typeSize) {
     if (isSpecifiedType(line, "void", 4)) {
         *typeSize = 4;
         return "void";

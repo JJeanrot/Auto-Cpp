@@ -4,7 +4,7 @@
 #include "stdlib.h"
 #include "stdio.h"
 
-const char *getReturnType(char *line, int *typeSize);
+char *getReturnType(char *line, int *typeSize);
 
 /** Checks if the given line begins with the specified type.
  *  If it is that type, in a pool specified in getReturnType, that means we can check for a function declaration.

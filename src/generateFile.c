@@ -48,7 +48,7 @@ int isCurrentLineFunctionDeclaration(char *line, char **signature) {
 
     // Get the return type
     int returnTypeSize;
-    const char *returnType = getReturnType(line, &returnTypeSize);
+    char *returnType = getReturnType(line, &returnTypeSize);
     totalLineOffset += returnTypeSize;
     if (returnType == NULL) {
         return 0;
