@@ -11,7 +11,7 @@ void generateCppFile(char *headerBuffer, char *sourcePath, char *headerFileName)
 
     addHeaderInclude(file, headerName, headerNameLength);
 
-    exploreHeaderBuffer(headerBuffer);
+    exploreHeaderBuffer(file, headerBuffer);
 
     fclose(file);
 }
@@ -22,7 +22,7 @@ void addHeaderInclude(FILE *file, char *headerName, int headerNameLength) {
     fwrite("\"\n", 1, headerNameLength, file);
 }
 
-char *exploreHeaderBuffer(char *headerBuffer) {
+char *exploreHeaderBuffer(FILE *file, char *headerBuffer) {
     int line = 1;
     int i = 0;
     char currentChar = headerBuffer[i];
@@ -33,7 +33,7 @@ char *exploreHeaderBuffer(char *headerBuffer) {
         if (currentChar == '\n') {
             line++;
             if (isCurrentLineFunctionDeclaration(headerBuffer + i + 1, &curSignature)) {
-                printf("line : %d\nfunction : %s\n", line, curSignature);
+                addFunctionDefinition(file, curSignature);
             }
         }
 
@@ -95,4 +95,11 @@ int isCurrentLineFunctionDeclaration(char *line, char **signature) {
 
     return 1;
 }
+
+void addFunctionDefinition(FILE *file, char *functionSignature) {
+    int signatureLength = getCharptrLength(functionSignature);
+    fwrite(functionSignature, 1, signatureLength, file);
+    fwrite("\n{\n\t\n}\n\n", 1, 8, file);
+}
+
 

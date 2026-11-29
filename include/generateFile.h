@@ -22,8 +22,10 @@ void generateCppFile(char *headerFile, char *sourcePath, char *headerFileName);
  */
 void addHeaderInclude(FILE *file, char *headerName, int headerNameLength);
 
-char *exploreHeaderBuffer(char *headerBuffer);
+char *exploreHeaderBuffer(FILE *file, char *headerBuffer);
 
 int isCurrentLineFunctionDeclaration(char *line, char **signature);
+
+void addFunctionDefinition(FILE *file, char *functionSignature);
 
 #endif
