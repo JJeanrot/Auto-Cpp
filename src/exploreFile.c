@@ -68,7 +68,6 @@ char *getFunctionName(char *linePiece, int *nameSize) {
 int areArgsValid(char *linePiece) {
     int addOffset = 0;
     char curChar = linePiece[addOffset];
-    printf("first char %c\n", linePiece[0]);
 
     while (curChar != '\0' && curChar != ')') {
         // 1 Get the arg type
@@ -99,6 +98,9 @@ int areArgsValid(char *linePiece) {
     }
 
     if (curChar == '\0') {
+        return -1;
+    }
+    if (linePiece[addOffset + 1] != ';') {
         return -1;
     }
 
