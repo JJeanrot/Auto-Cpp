@@ -5,6 +5,26 @@ char *getReturnType(char *line, int *typeSize) {
         *typeSize = 4;
         return "void";
     }
+    if (isSpecifiedType(line, "bool", 4)) {
+        *typeSize = 4;
+        return "bool";
+    }
+    if (isSpecifiedType(line, "int", 3)) {
+        *typeSize = 3;
+        return "int";
+    }
+    if (isSpecifiedType(line, "long", 4)) {
+        *typeSize = 4;
+        return "long";
+    }
+    if (isSpecifiedType(line, "char", 4)) {
+        *typeSize = 4;
+        return "char";
+    }
+    if (isSpecifiedType(line, "double", 6)) {
+        *typeSize = 6;
+        return "double";
+    }
 
     return NULL;
 }
