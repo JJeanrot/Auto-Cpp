@@ -64,3 +64,43 @@ char *getFunctionName(char *linePiece, int *nameSize) {
     *nameSize = 0;
     return NULL;
 }
+
+int areArgsValid(char *linePiece) {
+    int addOffset = 0;
+    char curChar = linePiece[addOffset];
+    printf("first char %c\n", linePiece[0]);
+
+    while (curChar != '\0' && curChar != ')') {
+        // 1 Get the arg type
+        int argTypeSize;
+        char *argType = getReturnType(linePiece+addOffset, &argTypeSize);
+        addOffset += argTypeSize;
+        if (argType == NULL) {
+            return -1;
+        }
+        
+        // 2 Get the space
+        if (linePiece[addOffset] != ' ') {
+            return -1;
+        }
+        addOffset++;
+
+        // 3 Get the name
+        curChar = linePiece[addOffset];
+        while (curChar != '\0' && curChar != ')' && curChar != ',') {
+            addOffset++;
+            curChar = linePiece[addOffset];
+        }
+        if (curChar == ',') {
+            if (linePiece[addOffset+1] == ' ') {
+                addOffset++;
+            }
+        }
+    }
+
+    if (curChar == '\0') {
+        return -1;
+    }
+
+    return addOffset;
+}

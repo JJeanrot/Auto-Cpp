@@ -69,11 +69,14 @@ int isCurrentLineFunctionDeclaration(char *line, char **signature) {
     }
 
     // 4 Check the final thing is valid
-    if (line[totalLineOffset+0] != '(' ||
-        line[totalLineOffset+1] != ')' ||
-        line[totalLineOffset+2] != ';') {
+    if (line[totalLineOffset] != '(') {
         return 0;
-    }   
+    }
+    int argsOffset = areArgsValid(line + totalLineOffset + 1);
+    if (argsOffset == -1) {
+        return 0;
+    }
+    totalLineOffset += argsOffset;
 
     (*signature) = buildSignature(returnType, functionName, returnTypeSize, totalLineOffset);
 

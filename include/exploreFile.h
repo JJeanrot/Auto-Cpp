@@ -17,4 +17,6 @@ int isSpecifiedType(char *line, char *type, int typeSize);
 
 char *getFunctionName(char *linePiece, int *nameSize);
 
+int areArgsValid(char *linePiece);
+
 #endif
