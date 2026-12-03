@@ -91,7 +91,8 @@ int areArgsValid(char *linePiece) {
             curChar = linePiece[addOffset];
         }
         if (curChar == ',') {
-            if (linePiece[addOffset+1] == ' ') {
+            addOffset++;
+            if (linePiece[addOffset] == ' ') {
                 addOffset++;
             }
         }
