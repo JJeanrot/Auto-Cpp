@@ -78,21 +78,23 @@ int isCurrentLineFunctionDeclaration(char *line, char **signature) {
     }
     totalLineOffset += argsOffset;
 
-    (*signature) = buildSignature(returnType, functionName, returnTypeSize, totalLineOffset);
+    (*signature) = buildSignature(line, totalLineOffset);
 
     free(functionName);
 
     return 1;
 }
 
-char *buildSignature(char *type, char *fName, int typeLen, int lineOffset) {
+char *buildSignature(char *line, int lineOffset) {
     char *signature = malloc(lineOffset + 1);
-    copyFromBuffer(type, signature, 0);
-    signature[typeLen] = ' ';
-    copyFromBuffer(fName, signature, typeLen + 1);
-    signature[lineOffset] = '(';
-    signature[lineOffset + 1] = ')';
-    signature[lineOffset + 2] = '\0';
+    int o = 0;
+    while (line[o] != '\0' && line[o] != '\n') {
+        char c = line[o];
+        signature[o] = c;
+        o++;
+    }
+
+    signature[lineOffset+2] = '\0';
     return signature;
 }
 
