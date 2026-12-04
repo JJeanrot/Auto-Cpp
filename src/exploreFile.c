@@ -1,23 +1,25 @@
 #include "exploreFile.h"
 
+int nValidTypes = 6;
+struct returnType *validTypes;
+
+void initValidTypes() {
+    validTypes = malloc(nValidTypes * sizeof(struct returnType));
+    initReturnType(&validTypes[0], "void", "");
+    initReturnType(&validTypes[1], "int", "return 0");
+    initReturnType(&validTypes[2], "bool", "return true");
+    initReturnType(&validTypes[3], "long", "return 0");
+    initReturnType(&validTypes[4], "double", "return 0.0");
+    initReturnType(&validTypes[5], "char", "return \'\'");
+}
+
 char *getReturnType(char *line, int *typeSize) {
-    if (isSpecifiedType(line, "void", 4, typeSize)) {
-        return "void";
-    }
-    if (isSpecifiedType(line, "bool", 4, typeSize)) {
-        return "bool";
-    }
-    if (isSpecifiedType(line, "int", 3, typeSize)) {
-        return "int";
-    }
-    if (isSpecifiedType(line, "long", 4, typeSize)) {
-        return "long";
-    }
-    if (isSpecifiedType(line, "char", 4, typeSize)) {
-        return "char";
-    }
-    if (isSpecifiedType(line, "double", 6, typeSize)) {
-        return "double";
+    struct returnType rt;
+    for (int i = 0; i < nValidTypes; i++) {
+        rt = validTypes[i];
+        if (isSpecifiedType(line, rt.type, rt.returnSize, typeSize)) {
+            return rt.definition;
+        }
     }
 
     return NULL;

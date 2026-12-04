@@ -1,8 +1,15 @@
 #ifndef EXPLORE_FILE_H
 #define EXPLORE_FILE_H
 
+#include "returnType.h"
+
 #include "stdlib.h"
 #include "stdio.h"
+
+extern int nValidTypes;
+extern struct returnType *validTypes;
+
+void initValidTypes();
 
 char *getReturnType(char *line, int *typeSize);
 

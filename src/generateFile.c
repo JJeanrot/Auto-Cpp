@@ -9,6 +9,8 @@ void generateCppFile(char *headerBuffer, char *sourcePath, char *headerFileName)
         perror("file");
     }
 
+    initValidTypes();
+
     addHeaderInclude(file, headerName, headerNameLength);
 
     exploreHeaderBuffer(file, headerBuffer);

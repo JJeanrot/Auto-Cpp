@@ -10,6 +10,7 @@ target_sources(Auto-Cpp PRIVATE
     src/exploreFile.c
     src/fileBuffer.c
     src/generateFile.c
+    src/returnType.c
     src/utils.c
 )
 
