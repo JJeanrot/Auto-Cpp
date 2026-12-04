@@ -101,7 +101,8 @@ char *buildSignature(char *line, int lineOffset) {
 void addFunctionDefinition(FILE *file, char *functionSignature) {
     int signatureLength = getCharptrLength(functionSignature);
     fwrite(functionSignature, 1, signatureLength, file);
-    fwrite("\n{\n\t\n}\n\n", 1, 8, file);
+    fwrite("\n{\n\t", 1, 4, file);
+    fwrite("\n}\n\n", 1, 4, file);
 }
 
 
