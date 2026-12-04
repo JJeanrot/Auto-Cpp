@@ -88,7 +88,7 @@ int isCurrentLineFunctionDeclaration(char *line, char **signature) {
 }
 
 char *buildSignature(char *line, int lineOffset) {
-    char *signature = malloc(lineOffset + 1);
+    char *signature = malloc(lineOffset);
     int o = 0;
     while (line[o] != '\0' && line[o] != '\n') {
         char c = line[o];
@@ -102,8 +102,16 @@ char *buildSignature(char *line, int lineOffset) {
 
 void addFunctionDefinition(FILE *file, char *functionSignature) {
     int signatureLength = getCharptrLength(functionSignature);
-    fwrite(functionSignature, 1, signatureLength, file);
+    fwrite(functionSignature, 1, signatureLength-1, file);
     fwrite("\n{\n\t", 1, 4, file);
+    
+    char *returnType = getReturnType(functionSignature, NULL);
+    if (compareBuffers(returnType, "void") == 1) {
+        char *returnLine = getReturn(getReturnType(functionSignature, NULL));
+        fwrite(returnLine, 1, getCharptrLength(returnLine)-1, file);
+        fwrite(";", 1, 1, file);
+    }
+
     fwrite("\n}\n\n", 1, 4, file);
 }
 

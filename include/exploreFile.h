@@ -26,4 +26,6 @@ char *getFunctionName(char *linePiece, int *nameSize);
 
 int areArgsValid(char *linePiece);
 
+char *getReturn(char *type);
+
 #endif

@@ -18,7 +18,7 @@ char *getReturnType(char *line, int *typeSize) {
     for (int i = 0; i < nValidTypes; i++) {
         rt = validTypes[i];
         if (isSpecifiedType(line, rt.type, rt.returnSize, typeSize)) {
-            return rt.definition;
+            return rt.type;
         }
     }
 
@@ -38,7 +38,7 @@ int isSpecifiedType(char *line, char *type, int primTypeSize, int *typeSize) {
         i++;
     }
 
-    if (c != 0) {
+    if (c != 0 && typeSize != NULL) {
         *typeSize = i; 
     }
 
@@ -111,3 +111,17 @@ int areArgsValid(char *linePiece) {
 
     return addOffset;
 }
+
+char *getReturn(char *type)
+{
+    struct returnType rt;
+    for (int i = 0; i < nValidTypes; i++) {
+        rt = validTypes[i];
+        if (compareBuffers(type, rt.type) == 0) {
+            return rt.definition;
+        }
+    }
+
+    return NULL;
+}
+
