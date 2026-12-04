@@ -32,6 +32,10 @@ int isSpecifiedType(char *line, char *type, int primTypeSize, int *typeSize) {
         i++;
     }
 
+    while (line[i] == '*') {
+        i++;
+    }
+
     if (c != 0) {
         *typeSize = i; 
     }
