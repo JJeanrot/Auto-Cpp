@@ -1,41 +1,39 @@
 #include "exploreFile.h"
 
 char *getReturnType(char *line, int *typeSize) {
-    if (isSpecifiedType(line, "void", 4)) {
-        *typeSize = 4;
+    if (isSpecifiedType(line, "void", 4, typeSize)) {
         return "void";
     }
-    if (isSpecifiedType(line, "bool", 4)) {
-        *typeSize = 4;
+    if (isSpecifiedType(line, "bool", 4, typeSize)) {
         return "bool";
     }
-    if (isSpecifiedType(line, "int", 3)) {
-        *typeSize = 3;
+    if (isSpecifiedType(line, "int", 3, typeSize)) {
         return "int";
     }
-    if (isSpecifiedType(line, "long", 4)) {
-        *typeSize = 4;
+    if (isSpecifiedType(line, "long", 4, typeSize)) {
         return "long";
     }
-    if (isSpecifiedType(line, "char", 4)) {
-        *typeSize = 4;
+    if (isSpecifiedType(line, "char", 4, typeSize)) {
         return "char";
     }
-    if (isSpecifiedType(line, "double", 6)) {
-        *typeSize = 6;
+    if (isSpecifiedType(line, "double", 6, typeSize)) {
         return "double";
     }
 
     return NULL;
 }
 
-int isSpecifiedType(char *line, char *type, int typeSize) {
+int isSpecifiedType(char *line, char *type, int primTypeSize, int *typeSize) {
     int c = 1;
     int i = 0;
 
-    while (i < typeSize && c == 1) {
+    while (primTypeSize > i && c == 1) {
         c = c && line[i] != '\0' && line[i] == type[i];
         i++;
+    }
+
+    if (c != 0) {
+        *typeSize = i; 
     }
 
     return c;

@@ -13,7 +13,7 @@ char *getReturnType(char *line, int *typeSize);
  *  @return 1 if the line starts with "void", 0 otherwise
  *  @see getReturnType
  */
-int isSpecifiedType(char *line, char *type, int typeSize);
+int isSpecifiedType(char *line, char *type, int primTypeSize, int *typeSize);
 
 char *getFunctionName(char *linePiece, int *nameSize);
 
