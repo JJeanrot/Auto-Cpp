@@ -105,11 +105,17 @@ void addFunctionDefinition(FILE *file, char *functionSignature) {
     fwrite(functionSignature, 1, signatureLength-1, file);
     fwrite("\n{\n\t", 1, 4, file);
     
-    char *returnType = getReturnType(functionSignature, NULL);
+    int returnTypeSize;
+    char *returnType = getReturnType(functionSignature, &returnTypeSize);
     if (compareBuffers(returnType, "void") == 1) {
-        char *returnLine = getReturn(getReturnType(functionSignature, NULL));
-        fwrite(returnLine, 1, getCharptrLength(returnLine)-1, file);
-        fwrite(";", 1, 1, file);
+        if (returnTypeSize > getCharptrLength(returnType)-1) {
+            fwrite("return nullptr;", 1, 15, file);
+        }
+        else {
+            char *returnLine = getReturn(returnType);
+            fwrite(returnLine, 1, getCharptrLength(returnLine)-1, file);
+            fwrite(";", 1, 1, file);
+        }
     }
 
     fwrite("\n}\n\n", 1, 4, file);
